@@ -1,78 +1,98 @@
-# Don Cuchufly — E-commerce
+# Don Cuchuflí — E-commerce
 
 Prototipo funcional de comercio electrónico desarrollado como proyecto académico de Ingeniería en Informática, INACAP (2026).
 
-El proyecto busca digitalizar el proceso de venta de productos de Don Cuchufly, facilitando la experiencia de compra de los clientes y la administración de las operaciones comerciales.
+La plataforma busca digitalizar los procesos de venta y gestión comercial de Don Cuchuflí, manteniendo la identidad visual y la tradición del emprendimiento.
 
-## Demostración online
+## Demostración en línea
 
-[Visitar sitio web](https://thecokex3.github.io/don-cuchufly-ecommerce/)
+[Ver plataforma web](https://thecokex3.github.io/don-cuchufly-ecommerce/)
 
-## Funcionalidades
+## Características principales
 
 ### Tienda online
 
-- Página de inicio y presentación de la empresa.
+- Página de inicio con presentación de la marca.
 - Catálogo de productos.
-- Búsqueda y filtrado de productos.
 - Visualización del detalle de productos.
-- Carrito de compras.
-- Simulación del proceso de compra.
+- Carrito de compras interactivo.
+- Proceso de compra simulado.
 - Seguimiento de pedidos.
-- Sección de contacto e historia de la empresa.
+- Sección de historia del emprendimiento.
+- Página de contacto.
+- Diseño adaptable a diferentes dispositivos.
 
 ### Panel administrativo
 
-- Dashboard con indicadores comerciales.
-- Gestión de productos.
-- Gestión de inventario.
+- Resumen general de la actividad comercial.
+- Gestión simulada de productos e inventario.
 - Administración de pedidos.
-- Gestión de clientes e historial de compras.
+- Gestión de clientes.
+- Visualización del historial de compras.
+- Indicadores comerciales.
 
 ## Tecnologías utilizadas
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![LocalStorage](https://img.shields.io/badge/LocalStorage-475569?style=for-the-badge)
-![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?style=for-the-badge&logo=github&logoColor=white)
+| Tecnología | Aplicación |
+|---|---|
+| HTML5 | Estructura de la plataforma |
+| CSS3 | Diseño visual y estilos |
+| JavaScript | Lógica e interactividad |
+| LocalStorage | Persistencia local de datos |
+| GitHub | Control de versiones |
+| GitHub Pages | Despliegue de la plataforma |
 
 ## Estructura del proyecto
 
-- `admin/`: páginas del panel administrativo.
-- `assets/`: estilos, scripts y recursos gráficos.
-- `index.html`: página principal.
-- `productos.html`: catálogo de productos.
-- `producto.html`: detalle del producto.
-- `carrito.html`: carrito de compras.
-- `checkout.html`: simulación de compra.
-- `seguimiento.html`: seguimiento de pedidos.
-- `historia.html`: historia de la empresa.
-- `contacto.html`: información de contacto.
-- `proyecto.html`: información del proyecto.
+    don-cuchufly-ecommerce/
+    ├── admin/
+    ├── assets/
+    ├── index.html
+    ├── productos.html
+    ├── producto.html
+    ├── carrito.html
+    ├── checkout.html
+    ├── seguimiento.html
+    ├── historia.html
+    ├── contacto.html
+    ├── proyecto.html
+    └── README.md
 
 ## Ejecución local
 
-1. Clonar o descargar el repositorio.
-2. Abrir la carpeta del proyecto en Visual Studio Code.
-3. Ejecutar `index.html` mediante Live Server.
+1. Clonar el repositorio:
 
-No requiere instalar dependencias ni configurar una base de datos.
+       git clone https://github.com/thecokex3/don-cuchufly-ecommerce.git
+
+2. Abrir la carpeta del proyecto.
+3. Ejecutar el archivo `index.html` desde un navegador web o mediante Live Server en Visual Studio Code.
+
+No requiere instalar dependencias ni configurar un servidor backend.
 
 ## Objetivos del proyecto
 
-- Diseñar una experiencia de compra digital.
-- Prototipar la administración de las operaciones comerciales.
-- Aplicar conocimientos de desarrollo frontend.
+- Facilitar la digitalización del emprendimiento.
+- Mejorar la experiencia de compra de los clientes.
+- Centralizar la gestión simulada de productos, pedidos e inventario.
+- Mantener la identidad visual y comercial de la marca.
 - Validar una propuesta de digitalización mediante un prototipo interactivo.
 
 ## Alcance y limitaciones
+
+Este proyecto corresponde a un prototipo funcional desarrollado con fines académicos.
+
+- No cuenta con un backend ni una base de datos externa.
+- Los datos se almacenan localmente en el navegador mediante LocalStorage.
+- Los procesos de compra y pago son simulados.
+- La información administrativa corresponde a datos de demostración.
+- No está destinado a operar como una tienda comercial en producción.
 
 ## Equipo y autoría
 
 Proyecto académico grupal desarrollado para la carrera de Ingeniería en Informática, INACAP (2026).
 
 ### Integrantes
+
 - Jorge Olivares
 - Makarena Burgos
 - Daniel Abello
@@ -84,15 +104,10 @@ Proyecto académico grupal desarrollado para la carrera de Ingeniería en Inform
 **Jorge Olivares**, responsable del diseño, programación e implementación de la plataforma web, incluyendo:
 
 - Diseño de interfaces y experiencia de usuario (UI/UX).
-- Desarrollo del catálogo de productos.
-- Implementación del carrito de compras.
+- Desarrollo de la tienda online.
+- Implementación del catálogo y carrito de compras.
+- Desarrollo del proceso de compra simulado.
 - Sistema de seguimiento de pedidos.
 - Desarrollo del panel administrativo.
 - Gestión simulada de inventario, pedidos y clientes.
 - Despliegue mediante GitHub Pages.
-
-
-## Autor
-
-Jorge Olivares — Ingeniería en Informática, INACAP.
-
