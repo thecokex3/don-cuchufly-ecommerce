@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout · Don Cuchuflí</title>
+  <meta name="description" content="Checkout de demostración de Don Cuchuflí. No realiza cobros.">
+  <meta name="theme-color" content="#3b2618">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/img/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body data-page="checkout">
+  <div id="site-header"></div>
+  <main id="contenido" class="container section">
+    <header class="page-hero">
+      <p class="kicker">Confirmación simulada</p>
+      <h1>Checkout</h1>
+      <p>Los datos quedan solo en este navegador. No hay pasarela de pago ni se envía el pedido a Don Cuchuflí.</p>
+    </header>
+    <div class="checkout-grid">
+      <form id="form-checkout" novalidate>
+        <p id="checkout-status" class="sr-only" aria-live="polite"></p>
+        <ol class="checkout-steps" aria-label="Pasos del pedido">
+          <li data-indicator="1">
+            <button type="button" data-goto="1">
+              <span class="checkout-step-mark">1</span>
+              <span class="checkout-step-label">Tus datos</span>
+            </button>
+          </li>
+          <li data-indicator="2">
+            <button type="button" data-goto="2">
+              <span class="checkout-step-mark">2</span>
+              <span class="checkout-step-label">Entrega</span>
+            </button>
+          </li>
+          <li data-indicator="3">
+            <button type="button" data-goto="3">
+              <span class="checkout-step-mark">3</span>
+              <span class="checkout-step-label">Pago</span>
+            </button>
+          </li>
+          <li data-indicator="4">
+            <button type="button" data-goto="4">
+              <span class="checkout-step-mark">4</span>
+              <span class="checkout-step-label">Confirmación</span>
+            </button>
+          </li>
+        </ol>
+
+        <div class="checkout-stage" data-step="1">
+          <h2 tabindex="-1">Tus datos</h2>
+          <div class="form-grid">
+            <label>Nombre
+              <input name="nombre" autocomplete="given-name" required>
+              <span data-error-for="nombre"></span>
+            </label>
+            <label>Apellido
+              <input name="apellido" autocomplete="family-name" required>
+              <span data-error-for="apellido"></span>
+            </label>
+            <label>Correo electrónico
+              <input name="email" type="email" autocomplete="email" required>
+              <span data-error-for="email"></span>
+            </label>
+            <label>Teléfono
+              <input name="telefono" type="tel" autocomplete="tel" placeholder="9 1234 5678" required>
+              <span data-error-for="telefono"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="checkout-stage" data-step="2" hidden>
+          <h2 tabindex="-1">Entrega</h2>
+          <div class="option-cards" role="radiogroup" aria-label="Método de entrega">
+            <label class="option-card">
+              <input type="radio" name="entrega" value="despacho" checked>
+              <span>
+                <strong>Despacho a domicilio</strong>
+                <small>Simulado. $3.490, sin costo desde $25.000.</small>
+              </span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="entrega" value="retiro">
+              <span>
+                <strong>Retiro coordinado</strong>
+                <small>Simulado. Sin costo de despacho.</small>
+              </span>
+            </label>
+          </div>
+          <span data-error-for="entrega"></span>
+          <div data-delivery="despacho">
+            <div class="form-grid">
+              <label>Región
+                <select name="region" autocomplete="address-level1"></select>
+                <span data-error-for="region"></span>
+              </label>
+              <label>Comuna
+                <select name="comuna" autocomplete="address-level2">
+                  <option value="">Selecciona una comuna</option>
+                </select>
+                <span data-error-for="comuna"></span>
+              </label>
+            </div>
+            <p class="note">El listado de comunas es de referencia para el formulario. No afirma cobertura de despacho.</p>
+            <label>Dirección de entrega
+              <input name="direccion" autocomplete="street-address" placeholder="Calle y número">
+              <span data-error-for="direccion"></span>
+            </label>
+            <label>Comentarios
+              <textarea name="comentario" maxlength="280" placeholder="Opcional. Por ejemplo, dedicatoria de la caja."></textarea>
+            </label>
+          </div>
+          <div data-delivery="retiro" hidden>
+            <p class="retiro-note">El retiro debe coordinarse. No se solicita dirección de despacho. Esta maqueta no publica dirección ni horario.</p>
+          </div>
+        </div>
+
+        <div class="checkout-stage" data-step="3" hidden>
+          <h2 tabindex="-1">Pago</h2>
+          <p class="note">Elige una opción de demostración. No se piden datos bancarios ni hay una pasarela de pago.</p>
+          <div class="option-cards" role="radiogroup" aria-label="Método de pago demostrativo">
+            <label class="option-card">
+              <input type="radio" name="pago" value="transferencia" checked>
+              <span>
+                <strong>Transferencia simulada</strong>
+                <small>Sin datos bancarios ni transferencia real.</small>
+              </span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="pago" value="tarjeta">
+              <span>
+                <strong>Tarjeta simulada, sin cargo</strong>
+                <small>No se ingresa un número de tarjeta.</small>
+              </span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="pago" value="contraentrega">
+              <span>
+                <strong>Pago al recibir, simulado</strong>
+                <small>Queda registrado solo en esta demostración.</small>
+              </span>
+            </label>
+          </div>
+          <span data-error-for="pago"></span>
+        </div>
+
+        <div class="checkout-stage" data-step="4" hidden>
+          <h2 tabindex="-1">Confirmación</h2>
+          <div id="checkout-review"></div>
+          <p class="note">Confirmación de prueba. No se realiza ningún cobro ni se envía el pedido a Don Cuchuflí.</p>
+        </div>
+
+        <div class="checkout-nav">
+          <button type="button" class="btn btn-ghost" data-checkout-prev hidden>Anterior</button>
+          <button type="button" class="btn" data-checkout-next>Continuar</button>
+          <button class="btn" type="submit" data-checkout-confirm hidden>Confirmar pedido de prueba</button>
+        </div>
+      </form>
+      <aside id="checkout-resumen" class="summary" aria-live="polite"></aside>
+    </div>
+    <section id="checkout-ok" class="panel" hidden tabindex="-1">
+      <p class="kicker">Listo para la demostración</p>
+      <h2>Pedido registrado en este navegador</h2>
+      <p>Código <strong id="ok-code"></strong> · Total <strong id="ok-total"></strong></p>
+      <p>No se realizó ningún cobro. El pedido ya aparece en el panel y el stock de la simulación fue descontado.</p>
+      <div class="button-row">
+        <a class="btn" id="ok-track" href="seguimiento.html">Seguir este pedido</a>
+        <a class="btn btn-ghost" href="admin/pedidos.html">Verlo en el panel</a>
+        <a class="btn btn-ghost" href="productos.html">Volver a la tienda</a>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/checkout.js"></script>
+</body>
+</html>

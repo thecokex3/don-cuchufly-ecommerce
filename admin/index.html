@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel · Don Cuchuflí</title>
+  <meta name="description" content="Panel de demostración para la gestión de pedidos e inventario de Don Cuchuflí.">
+  <meta name="theme-color" content="#3b2618">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../assets/img/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="is-admin" data-page="admin-inicio">
+  <div class="admin-app">
+    <aside id="admin-side" class="admin-side"></aside>
+    <div class="admin-main">
+      <header class="admin-heading">
+        <div>
+          <p class="demo-flag">Modo demostración</p>
+          <h1>Resumen</h1>
+          <p>Vista general de las ventas, pedidos e inventario de la tienda.</p>
+        </div>
+      </header>
+      <div id="dashboard"></div>
+      <details class="panel whatsapp-fold" id="whatsapp-config">
+        <summary>
+          <span>WhatsApp de la maqueta</span>
+          <small>Número de la presentación, solo en este navegador</small>
+        </summary>
+        <div class="whatsapp-body">
+          <p>Si el emprendimiento entrega un número para la presentación, guárdalo aquí. Solo queda en este navegador. Vacío, la tienda vuelve al enlace público wa.link/ta39pp.</p>
+          <form id="form-whatsapp">
+            <label>Móvil chileno
+              <input name="whatsapp" inputmode="tel" placeholder="9 1234 5678" autocomplete="off">
+              <span data-error-for="whatsapp"></span>
+            </label>
+            <button class="btn" type="submit">Guardar en este navegador</button>
+          </form>
+        </div>
+      </details>
+      <p class="note admin-sim-note">No es un sistema productivo. No hay usuarios reales, base de datos ni conexión con el banco.</p>
+    </div>
+  </div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

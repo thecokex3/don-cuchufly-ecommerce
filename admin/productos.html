@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Productos · Panel Don Cuchuflí</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#3b2618">
+  <link rel="icon" href="../assets/img/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="is-admin" data-page="admin-productos">
+  <div class="admin-app">
+    <aside id="admin-side" class="admin-side"></aside>
+    <div class="admin-main">
+      <header class="admin-heading">
+        <div>
+          <h1>Productos <span class="heading-count" id="productos-total"></span></h1>
+          <p>Administra el catálogo de productos de la tienda.</p>
+        </div>
+        <button class="btn" type="button" id="nuevo-producto">Crear producto</button>
+      </header>
+      <div id="productos-stats"></div>
+      <div class="toolbar">
+        <label>Buscar por nombre
+          <input id="buscar-producto" type="search" placeholder="Nombre del producto">
+        </label>
+        <label>Categoría
+          <select id="filtro-categoria">
+            <option value="todos">Todas</option>
+          </select>
+        </label>
+        <label>Visibilidad
+          <select id="filtro-visibilidad">
+            <option value="todos">Todos</option>
+            <option value="visible">Visibles</option>
+            <option value="oculto">Ocultos</option>
+          </select>
+        </label>
+        <button type="button" class="btn btn-ghost" id="limpiar-productos">Limpiar filtros</button>
+      </div>
+      <div id="productos-app"></div>
+    </div>
+  </div>
+  <dialog id="dlg-producto" aria-labelledby="dlg-titulo">
+    <form id="form-producto" novalidate>
+      <header class="product-dialog-head">
+        <h2 id="dlg-titulo">Crear producto</h2>
+      </header>
+      <div class="product-dialog-body">
+        <input type="hidden" name="id">
+        <section class="product-section">
+          <h3>Información del producto</h3>
+          <label>Nombre
+            <input name="nombre" autocomplete="off">
+            <span data-error-for="nombre"></span>
+          </label>
+          <label>Descripción
+            <textarea name="descripcion"></textarea>
+            <span data-error-for="descripcion"></span>
+          </label>
+          <div class="form-grid">
+            <label>Categoría
+              <select name="categoria"></select>
+              <span data-error-for="categoria"></span>
+            </label>
+            <label>Formato o presentación
+              <input name="formato" placeholder="Caja de 12 unidades">
+              <span data-error-for="formato"></span>
+            </label>
+          </div>
+        </section>
+        <section class="product-section">
+          <h3>Precio e inventario</h3>
+          <div class="product-metrics">
+            <label>Precio (CLP)
+              <input name="precio" inputmode="numeric" autocomplete="off">
+              <span data-error-for="precio"></span>
+            </label>
+            <label>Stock
+              <input name="stock" inputmode="numeric" autocomplete="off">
+              <span data-error-for="stock"></span>
+            </label>
+            <label>Aviso de stock bajo
+              <input name="umbral" inputmode="numeric" autocomplete="off">
+              <span data-error-for="umbral"></span>
+            </label>
+          </div>
+        </section>
+        <section class="product-section">
+          <h3>Imagen del producto</h3>
+          <div class="product-image-layout">
+            <div>
+              <label>Imagen provisional
+                <select name="imagen"></select>
+              </label>
+              <label>Ruta personalizada de imagen
+                <input name="imagenUrl" placeholder="assets/img/prod-manjar.jpg" autocomplete="off">
+                <span data-error-for="imagen"></span>
+              </label>
+            </div>
+            <img id="producto-preview" alt="" width="128" height="128">
+          </div>
+        </section>
+        <section class="product-section">
+          <h3>Visibilidad</h3>
+          <div class="product-checks">
+            <label class="checkline"><input type="checkbox" name="disponible" checked> Disponible en la tienda</label>
+            <label class="checkline"><input type="checkbox" name="destacado"> Destacado en el inicio</label>
+          </div>
+        </section>
+        <span data-error-for="formulario"></span>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" type="button" id="cancelar-producto">Cancelar</button>
+        <button class="btn" type="submit">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>
