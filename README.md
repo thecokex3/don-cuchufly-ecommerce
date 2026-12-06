@@ -68,15 +68,29 @@ No requiere instalar dependencias ni configurar una base de datos.
 
 ## Alcance y limitaciones
 
-El proyecto corresponde a un prototipo académico funcional.
+## Equipo y autoría
 
-Utiliza LocalStorage para almacenar información en el navegador. No cuenta con un backend, autenticación segura, base de datos externa ni integración con medios de pago reales.
+Proyecto académico grupal desarrollado para la carrera de Ingeniería en Informática, INACAP (2026).
 
-Los datos y las operaciones tienen fines demostrativos.
+### Integrantes
+- Jorge Olivares
+- Makarena Burgos
+- Daniel Abello
+- Daniel Balcarce
+- Alexander Méndez
 
-## Estado del proyecto
+### Desarrollo del software
 
-Prototipo académico desarrollado y desplegado mediante GitHub Pages.
+**Jorge Olivares**, responsable del diseño, programación e implementación de la plataforma web, incluyendo:
+
+- Diseño de interfaces y experiencia de usuario (UI/UX).
+- Desarrollo del catálogo de productos.
+- Implementación del carrito de compras.
+- Sistema de seguimiento de pedidos.
+- Desarrollo del panel administrativo.
+- Gestión simulada de inventario, pedidos y clientes.
+- Despliegue mediante GitHub Pages.
+
 
 ## Autor
 
