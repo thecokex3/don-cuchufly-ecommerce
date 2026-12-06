@@ -1,63 +1,84 @@
-# Don Cuchuflí — maqueta de e-commerce
+# Don Cuchufly — E-commerce
 
-Propuesta académica de una tienda en línea para **Don Cuchuflí**. Está hecha con HTML, CSS y JavaScript, sin backend ni pagos reales. Los datos de la simulación se guardan en `localStorage` del navegador.
+Prototipo funcional de comercio electrónico desarrollado como proyecto académico de Ingeniería en Informática, INACAP (2026).
 
-Eslogan: **El sabor de la tradición**.  
-Instagram: https://www.instagram.com/doncuchufli/
+El proyecto busca digitalizar el proceso de venta de productos de Don Cuchufly, facilitando la experiencia de compra de los clientes y la administración de las operaciones comerciales.
 
-## Cómo abrirla
+## Demostración online
 
-Desde esta carpeta (`don-cuchufli`):
+[Visitar sitio web](https://thecokex3.github.io/don-cuchufly-ecommerce/)
 
-```bash
-python -m http.server 8080
-```
+## Funcionalidades
 
-Luego entra a http://localhost:8080
+### Tienda online
 
-También puedes abrir `index.html` directo en el navegador. El carro, el checkout y el panel funcionan igual, porque no dependen de un servidor.
+- Página de inicio y presentación de la empresa.
+- Catálogo de productos.
+- Búsqueda y filtrado de productos.
+- Visualización del detalle de productos.
+- Carrito de compras.
+- Simulación del proceso de compra.
+- Seguimiento de pedidos.
+- Sección de contacto e historia de la empresa.
 
-## Recorrido para la presentación
+### Panel administrativo
 
-1. Inicio: problema actual y qué ordena la tienda.
-2. Productos: buscar, filtrar y agregar al carro.
-3. Carro: cambiar cantidades y ver el subtotal.
-4. Checkout: confirmar un pedido de demostración. No hay cobro. Anota el código `DC-…`.
-5. Seguimiento: consulta ese código o uno ya cargado (`DC-2401` a `DC-2405`).
-6. Panel (`admin/index.html`): el pedido nuevo está en Pedidos y el stock bajó en Inventario.
-7. Cambia el estado del pedido y vuelve a Seguimiento con el mismo código.
-8. **Restaurar datos de demostración** devuelve el catálogo, los pedidos y el carro al inicio. El botón está en el pie de la tienda y en el panel.
+- Dashboard con indicadores comerciales.
+- Gestión de productos.
+- Gestión de inventario.
+- Administración de pedidos.
+- Gestión de clientes e historial de compras.
 
-Si dejas la tienda y el panel abiertos en dos ventanas, al guardar en una la otra se recarga para leer el mismo `localStorage`.
+## Tecnologías utilizadas
 
-## Qué es real y qué es demostración
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![LocalStorage](https://img.shields.io/badge/LocalStorage-475569?style=for-the-badge)
+![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?style=for-the-badge&logo=github&logoColor=white)
 
-Se usó solo lo publicado por el propio Instagram, consultado para esta maqueta:
+## Estructura del proyecto
 
-- Nombre, eslogan y cuenta @doncuchufli.
-- Se presentan como barquillos y cuchuflís en Santiago.
-- En la biografía escriben: «3 generaciones y más de 70 años de tradición», cajas de regalo y regalos corporativos.
-- El enlace de WhatsApp que publican es https://wa.link/ta39pp.
-- También tienen perfil en Threads.
+- `admin/`: páginas del panel administrativo.
+- `assets/`: estilos, scripts y recursos gráficos.
+- `index.html`: página principal.
+- `productos.html`: catálogo de productos.
+- `producto.html`: detalle del producto.
+- `carrito.html`: carrito de compras.
+- `checkout.html`: simulación de compra.
+- `seguimiento.html`: seguimiento de pedidos.
+- `historia.html`: historia de la empresa.
+- `contacto.html`: información de contacto.
+- `proyecto.html`: información del proyecto.
 
-No se inventaron año de fundación, fundadores, premios, dirección, horario ni teléfono. El número de WhatsApp se puede guardar desde Contacto; si queda vacío, el botón abre el enlace de Instagram.
+## Ejecución local
 
-El catálogo, los precios en pesos chilenos, el stock, los clientes y los pedidos iniciales son ficticios. Las fotografías de producto son provisionales y están marcadas como tales. No son archivos oficiales del emprendimiento y no llevan coco rallado.
+1. Clonar o descargar el repositorio.
+2. Abrir la carpeta del proyecto en Visual Studio Code.
+3. Ejecutar `index.html` mediante Live Server.
 
-## Logo
+No requiere instalar dependencias ni configurar una base de datos.
 
-`assets/img/logo.jpg` debe ser el logo original, sin retoques. Si el archivo maestro no está en el proyecto, reemplaza ese archivo por el original y conserva el nombre. La maqueta no lo reinterpreta.
+## Objetivos del proyecto
 
-## Datos que todavía hay que incorporar
+- Diseñar una experiencia de compra digital.
+- Prototipar la administración de las operaciones comerciales.
+- Aplicar conocimientos de desarrollo frontend.
+- Validar una propuesta de digitalización mediante un prototipo interactivo.
 
-- Historia contada por el emprendimiento y hitos con fechas reales.
-- Fotografías históricas y de producto, con autorización.
-- Logo en alta resolución, si el archivo actual es el de baja resolución del perfil.
-- Catálogo y precios oficiales.
-- Número de WhatsApp, si quieren uno distinto del enlace ya publicado.
-- Dirección y horario, solo cuando los confirmen.
-- Cobertura y valor real de despacho. Los $3.490 y el tramo sin costo desde $25.000 son reglas de la maqueta.
+## Alcance y limitaciones
 
-## Restaurar la demo
+El proyecto corresponde a un prototipo académico funcional.
 
-En el pie de página o en el panel, usa **Restaurar datos de demostración**. También puedes borrar la clave `don-cuchufli-demo-v1` en el almacenamiento local del navegador.
+Utiliza LocalStorage para almacenar información en el navegador. No cuenta con un backend, autenticación segura, base de datos externa ni integración con medios de pago reales.
+
+Los datos y las operaciones tienen fines demostrativos.
+
+## Estado del proyecto
+
+Prototipo académico desarrollado y desplegado mediante GitHub Pages.
+
+## Autor
+
+Jorge Olivares — Ingeniería en Informática, INACAP.
+
