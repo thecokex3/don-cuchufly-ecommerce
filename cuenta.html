@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi cuenta · Don Cuchuflí</title>
+  <meta name="description" content="Acceso, registro e historial de compras de la demostración de Don Cuchuflí.">
+  <meta name="theme-color" content="#3b2618">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/img/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body data-page="cuenta">
+  <div id="site-header"></div>
+  <main id="contenido" class="container section account-page">
+    <header class="page-hero">
+      <h1 id="account-heading">Mi cuenta</h1>
+      <p class="note">Autenticación simulada para demostración. Los datos quedan en este navegador. Usa datos ficticios y una contraseña exclusiva para esta maqueta.</p>
+    </header>
+
+    <p id="account-unavailable" class="panel" hidden>Abre la tienda desde localhost o HTTPS para usar la cuenta de demostración. Puedes comprar <a href="productos.html">como invitado</a>.</p>
+
+    <form id="account-login" class="panel account-form" method="post" aria-labelledby="account-heading" novalidate hidden>
+      <label for="login-email">Correo electrónico</label>
+      <input id="login-email" name="email" type="email" autocomplete="username" maxlength="254" aria-describedby="login-email-error" required>
+      <span id="login-email-error" data-error-for="email"></span>
+      <label for="login-password">Contraseña</label>
+      <input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="128" aria-describedby="login-password-error" required>
+      <span id="login-password-error" data-error-for="password"></span>
+      <p class="form-error" role="alert" tabindex="-1" hidden></p>
+      <div class="button-row"><button class="btn" type="submit">Iniciar sesión</button></div>
+      <p class="account-form-links"><a href="cuenta.html?modo=registro" data-account-alternate>Registrarse</a> · <a href="productos.html">Comprar como invitado</a></p>
+    </form>
+
+    <form id="account-register" class="panel account-form" method="post" aria-labelledby="account-heading" novalidate hidden>
+      <div class="form-grid">
+        <div>
+          <label for="register-name">Nombre</label>
+          <input id="register-name" name="nombre" autocomplete="given-name" maxlength="40" aria-describedby="register-name-error" required>
+          <span id="register-name-error" data-error-for="nombre"></span>
+        </div>
+        <div>
+          <label for="register-last-name">Apellido</label>
+          <input id="register-last-name" name="apellido" autocomplete="family-name" maxlength="40" aria-describedby="register-last-name-error" required>
+          <span id="register-last-name-error" data-error-for="apellido"></span>
+        </div>
+      </div>
+      <label for="register-email">Correo electrónico</label>
+      <input id="register-email" name="email" type="email" autocomplete="username" maxlength="254" aria-describedby="register-email-error" required>
+      <span id="register-email-error" data-error-for="email"></span>
+      <label for="register-password">Contraseña</label>
+      <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" aria-describedby="register-password-hint register-password-error" required>
+      <small id="register-password-hint" class="note">Entre 8 y 128 caracteres.</small>
+      <span id="register-password-error" data-error-for="password"></span>
+      <label for="register-confirmation">Repite la contraseña</label>
+      <input id="register-confirmation" name="confirmPassword" type="password" autocomplete="new-password" maxlength="128" aria-describedby="register-confirmation-error" required>
+      <span id="register-confirmation-error" data-error-for="confirmPassword"></span>
+      <p class="form-error" role="alert" tabindex="-1" hidden></p>
+      <div class="button-row"><button class="btn" type="submit">Crear cuenta</button></div>
+      <p class="account-form-links"><a href="cuenta.html?modo=acceso" data-account-alternate>Iniciar sesión</a> · <a href="productos.html">Comprar como invitado</a></p>
+    </form>
+
+    <div id="account-profile" class="account-profile" hidden>
+      <section class="panel" aria-labelledby="account-details-heading">
+        <h2 id="account-details-heading">Datos personales</h2>
+        <dl class="account-details">
+          <dt>Nombre</dt>
+          <dd id="account-name"></dd>
+          <dt>Correo electrónico</dt>
+          <dd id="account-email"></dd>
+        </dl>
+        <button class="btn btn-ghost" type="button" id="account-logout">Cerrar sesión</button>
+        <p id="account-logout-error" class="form-error" role="alert" hidden></p>
+      </section>
+      <section aria-labelledby="account-orders-heading">
+        <h2 id="account-orders-heading">Historial de compras</h2>
+        <div id="account-orders"></div>
+      </section>
+    </div>
+    <noscript><p class="panel">Activa JavaScript para usar la cuenta de demostración.</p></noscript>
+  </main>
+  <div id="site-footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/account.js"></script>
+</body>
+</html>

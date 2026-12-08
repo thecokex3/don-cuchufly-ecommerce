@@ -1,5 +1,5 @@
 /* Datos de demostración de la maqueta Don Cuchuflí.
-   Precios, stock, clientes y pedidos son ficticios.
+   Precios, stock, clientes, pedidos y opiniones son ficticios.
    No representan el catálogo, la historia ni la operación real. */
 (function () {
   "use strict";
@@ -7,6 +7,10 @@
   const STORAGE_KEY = "don-cuchufli-demo-v1";
   const SHIPPING_COST = 3490;
   const FREE_SHIPPING_FROM = 25000;
+  const PERSON_NAME_PATTERN = /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ'’\- ]{2,40}$/;
+  const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const PASSWORD_ITERATIONS = 600000;
+  const REVIEW_COMMENT_LIMIT = 500;
 
   const config = {
     name: "Don Cuchuflí",
@@ -17,6 +21,16 @@
     whatsappPublicLink: "https://wa.link/ta39pp",
     categoryLine: "Barquillos y cuchuflís · Santiago",
     bioQuote: "3 generaciones y más de 70 años de tradición."
+  };
+
+  // Una futura fuente debe adaptar sus opiniones a este formato y aportar su atribución en el aviso.
+  const homeReviews = {
+    notice: "Ejemplos de demostración. Los nombres, comentarios y valoraciones son ficticios.",
+    items: [
+      { authorName: "Lucía", comment: "Me gustó el contraste entre el barquillo crujiente y el relleno de manjar.", rating: 5 },
+      { authorName: "Mateo", comment: "Llevé la caja surtida para compartir. Cada persona terminó con un sabor favorito.", rating: 5 },
+      { authorName: "Sofía", comment: "Mis favoritos fueron los bañados en chocolate. Los habría preferido un poco menos dulces.", rating: 4 }
+    ]
   };
 
   const categories = [
@@ -94,6 +108,14 @@
 
   function hoursAgo(hours) {
     return new Date(Date.now() - hours * 60 * 60 * 1000).toISOString();
+  }
+
+  function buildProductReviewSeed() {
+    return [
+      { productId: "cuchufli-manjar", authorName: "Antonia", rating: 5, comment: "Me gustó el barquillo crujiente y el relleno de manjar.", createdAt: hoursAgo(48), demo: true },
+      { productId: "cuchufli-manjar", authorName: "Nicolás", rating: 4, comment: "Fue un buen acompañamiento para el café. Lo preferiría un poco menos dulce.", createdAt: hoursAgo(96), demo: true },
+      { productId: "caja-surtida", authorName: "Valentina", rating: 5, comment: "La llevé para compartir y pudimos probar sabores distintos.", createdAt: hoursAgo(72), demo: true }
+    ];
   }
 
   function productDefs() {
@@ -349,15 +371,20 @@
       orders: orders,
       movements: movements,
       cart: [],
+      accounts: [],
+      sessionAccountId: null,
+      productReviews: buildProductReviewSeed(),
       settings: { whatsappNumber: "" }
     };
   }
 
-  function persist() {
+  function persist(next) {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      return true;
     } catch (err) {
       /* La maqueta sigue funcionando en memoria si el navegador bloquea el almacenamiento. */
+      return false;
     }
   }
 
@@ -381,6 +408,9 @@
           state.customers = state.customers || [];
           state.movements = state.movements || [];
           state.settings = state.settings || { whatsappNumber: "" };
+          state.accounts = Array.isArray(state.accounts) ? state.accounts : [];
+          state.sessionAccountId = typeof state.sessionAccountId === "string" ? state.sessionAccountId : null;
+          if (!Array.isArray(state.productReviews)) state.productReviews = buildProductReviewSeed();
           return state;
         }
       }
@@ -388,19 +418,19 @@
       state = null;
     }
     state = buildSeed();
-    persist();
+    persist(state);
     return state;
   }
 
   function save(next) {
     state = next;
-    persist();
+    persist(state);
     emit();
   }
 
   function reset() {
     state = buildSeed();
-    persist();
+    persist(state);
     emit();
     return state;
   }
@@ -583,6 +613,145 @@
     return String(value || "").trim().replace(/\s+/g, " ");
   }
 
+  function normalizeEmail(value) {
+    return String(value || "").trim().toLowerCase();
+  }
+
+  function activeAccount(current) {
+    if (!current.sessionAccountId) return null;
+    return current.accounts.find(function (account) { return account.id === current.sessionAccountId; }) || null;
+  }
+
+  function getDemoAccount() {
+    const account = activeAccount(load());
+    if (!account) return null;
+    return { nombre: account.nombre, apellido: account.apellido, email: account.email };
+  }
+
+  function getDemoAccountOrders() {
+    const current = load();
+    const account = activeAccount(current);
+    if (!account) return [];
+    return current.orders.filter(function (order) { return order.accountId === account.id; })
+      .sort(function (a, b) { return new Date(b.createdAt) - new Date(a.createdAt); });
+  }
+
+  function saveAccountChanges(changes) {
+    const next = Object.assign({}, load(), changes);
+    if (!persist(next)) {
+      return { ok: false, error: "El navegador bloqueó el almacenamiento local de la cuenta." };
+    }
+    state = next;
+    emit();
+    return { ok: true };
+  }
+
+  function canUseDemoAuth() {
+    return Boolean(window.crypto?.subtle);
+  }
+
+  function toHex(bytes) {
+    return Array.from(bytes, function (byte) { return byte.toString(16).padStart(2, "0"); }).join("");
+  }
+
+  async function deriveDemoVerifier(password, salt) {
+    const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
+    const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: salt, iterations: PASSWORD_ITERATIONS, hash: "SHA-256" }, key, 256);
+    return toHex(new Uint8Array(bits));
+  }
+
+  async function registerDemoAccount(input) {
+    const nombre = cleanPerson(input.nombre);
+    const apellido = cleanPerson(input.apellido);
+    const email = normalizeEmail(input.email);
+    const password = String(input.password || "");
+    const errors = {};
+    if (!PERSON_NAME_PATTERN.test(nombre)) errors.nombre = "Ingresa un nombre de 2 a 40 caracteres.";
+    if (!PERSON_NAME_PATTERN.test(apellido)) errors.apellido = "Ingresa un apellido de 2 a 40 caracteres.";
+    if (email.length > 254 || !EMAIL_PATTERN.test(email)) errors.email = "Ingresa un correo electrónico válido.";
+    if (password.length < 8 || password.length > 128) errors.password = "Usa entre 8 y 128 caracteres.";
+    if (!input.confirmPassword) errors.confirmPassword = "Repite tu contraseña.";
+    else if (password !== input.confirmPassword) errors.confirmPassword = "Las contraseñas deben coincidir.";
+    if (Object.keys(errors).length) return { ok: false, fields: errors };
+
+    if (load().accounts.some(function (account) { return account.email === email; })) {
+      return { ok: false, fields: { email: "Ya existe una cuenta con este correo." } };
+    }
+    if (!canUseDemoAuth()) return { ok: false, error: "Abre la tienda desde localhost o HTTPS para usar la cuenta de demostración." };
+
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const verifier = await deriveDemoVerifier(password, salt);
+    const current = load();
+    if (current.accounts.some(function (account) { return account.email === email; })) {
+      return { ok: false, fields: { email: "Ya existe una cuenta con este correo." } };
+    }
+    const account = {
+      id: toHex(crypto.getRandomValues(new Uint8Array(16))),
+      nombre: nombre,
+      apellido: apellido,
+      email: email,
+      salt: toHex(salt),
+      verifier: verifier
+    };
+    return saveAccountChanges({ accounts: current.accounts.concat(account), sessionAccountId: account.id });
+  }
+
+  async function loginDemoAccount(input) {
+    const email = normalizeEmail(input.email);
+    const password = String(input.password || "");
+    const errors = {};
+    if (email.length > 254 || !EMAIL_PATTERN.test(email)) errors.email = "Ingresa un correo electrónico válido.";
+    if (!password || password.length > 128) errors.password = "Ingresa tu contraseña de demostración.";
+    if (Object.keys(errors).length) return { ok: false, fields: errors };
+    if (!canUseDemoAuth()) return { ok: false, error: "Abre la tienda desde localhost o HTTPS para usar la cuenta de demostración." };
+
+    const invalidCredentials = { ok: false, error: "El correo o la contraseña no coinciden." };
+    const account = load().accounts.find(function (entry) { return entry.email === email; });
+    if (!account || !/^[0-9a-f]{32}$/.test(account.salt)) return invalidCredentials;
+    const salt = Uint8Array.from(account.salt.match(/../g), function (byte) { return parseInt(byte, 16); });
+    if (await deriveDemoVerifier(password, salt) !== account.verifier || !load().accounts.includes(account)) {
+      return invalidCredentials;
+    }
+    return saveAccountChanges({ sessionAccountId: account.id });
+  }
+
+  function logoutDemoAccount() {
+    return saveAccountChanges({ sessionAccountId: null });
+  }
+
+  function getProductReviews(productId) {
+    return load().productReviews.filter(function (review) { return review.productId === productId; })
+      .sort(function (a, b) { return new Date(b.createdAt) - new Date(a.createdAt); });
+  }
+
+  function publishProductReview(productId, input) {
+    const current = load();
+    const account = activeAccount(current);
+    if (!account) return { ok: false, requiresLogin: true };
+    if (!getProduct(productId)) return { ok: false, error: "Ese producto ya no está en el catálogo." };
+
+    const rating = Number(input.rating);
+    const comment = String(input.comment || "").trim();
+    const fields = {};
+    if (!Number.isInteger(rating) || rating < 1 || rating > 5) fields.rating = "Elige una puntuación de 1 a 5 estrellas.";
+    if (!comment) fields.comment = "Escribe un comentario sobre el producto.";
+    else if (comment.length > REVIEW_COMMENT_LIMIT) fields.comment = "Usa un máximo de 500 caracteres.";
+    if (Object.keys(fields).length) return { ok: false, fields: fields };
+
+    const review = {
+      productId: productId,
+      authorName: account.nombre + " " + account.apellido,
+      rating: rating,
+      comment: comment,
+      createdAt: new Date().toISOString(),
+      demo: false
+    };
+    const next = Object.assign({}, current, { productReviews: current.productReviews.concat(review) });
+    if (!persist(next)) return { ok: false, error: "El navegador bloqueó el almacenamiento de la reseña. Inténtalo de nuevo." };
+    state = next;
+    return { ok: true };
+  }
+
   function createOrder(input) {
     const current = load();
     const issues = cartIssues();
@@ -590,7 +759,7 @@
 
     const nombre = cleanPerson(input.nombre);
     const apellido = cleanPerson(input.apellido);
-    const email = String(input.email || "").trim().toLowerCase();
+    const email = normalizeEmail(input.email);
     const telefono = String(input.telefono || "").trim();
     const phoneDigits = telefono.replace(/\D/g, "");
     const direccion = String(input.direccion || "").trim();
@@ -599,11 +768,9 @@
     const deliveryMethod = input.deliveryMethod;
     const paymentMethod = input.paymentMethod;
     const comment = String(input.comment || "").trim().slice(0, 280);
-    const personOk = /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ'’\- ]{2,40}$/;
-
-    if (!personOk.test(nombre)) return { ok: false, error: "Revisa el nombre." };
-    if (!personOk.test(apellido)) return { ok: false, error: "Revisa el apellido." };
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: "Revisa el correo electrónico." };
+    if (!PERSON_NAME_PATTERN.test(nombre)) return { ok: false, error: "Revisa el nombre." };
+    if (!PERSON_NAME_PATTERN.test(apellido)) return { ok: false, error: "Revisa el apellido." };
+    if (!EMAIL_PATTERN.test(email)) return { ok: false, error: "Revisa el correo electrónico." };
     if (phoneDigits.length < 8 || phoneDigits.length > 12) return { ok: false, error: "Revisa el teléfono." };
     if (!deliveryMethods.some(function (item) { return item.id === deliveryMethod; })) {
       return { ok: false, error: "Elige un método de entrega." };
@@ -677,6 +844,8 @@
       total: subtotal + shipping,
       demo: true
     };
+    const account = activeAccount(current);
+    if (account) order.accountId = account.id;
 
     current.movements.forEach(function (movement) {
       if (movement.reason === "Venta simulada pendiente de código") {
@@ -844,8 +1013,25 @@
     if (event.key === STORAGE_KEY) location.reload();
   });
 
+  window.addEventListener("pageshow", function (event) {
+    if (!event.persisted || !state) return;
+    try {
+      const stored = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      const storedSession = stored?.sessionAccountId || null;
+      const page = document.body.dataset.page;
+      const reviewsChanged = page === "producto" && Array.isArray(stored?.productReviews) &&
+        JSON.stringify(stored.productReviews) !== JSON.stringify(state.productReviews);
+      if (storedSession !== state.sessionAccountId || (storedSession && page === "cuenta") || reviewsChanged) {
+        location.reload();
+      }
+    } catch (err) {
+      /* Sin almacenamiento local, las páginas pueden conservar su estado en memoria. */
+    }
+  });
+
   window.DC = {
     config: config,
+    homeReviews: homeReviews,
     categories: categories,
     statuses: statuses,
     paymentMethods: paymentMethods,
@@ -858,6 +1044,14 @@
     getState: load,
     reset: reset,
     subscribe: subscribe,
+    canUseDemoAuth: canUseDemoAuth,
+    getDemoAccount: getDemoAccount,
+    getDemoAccountOrders: getDemoAccountOrders,
+    registerDemoAccount: registerDemoAccount,
+    loginDemoAccount: loginDemoAccount,
+    logoutDemoAccount: logoutDemoAccount,
+    getProductReviews: getProductReviews,
+    publishProductReview: publishProductReview,
     formatCLP: formatCLP,
     formatPhone: formatPhone,
     categoryName: categoryName,

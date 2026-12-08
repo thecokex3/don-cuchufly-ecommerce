@@ -12,6 +12,11 @@
 
 @media (max-width: 760px) {
   .container { width: min(1120px, calc(100% - 28px)); }
+  .whatsapp-float {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  .whatsapp-float a { width: 48px; height: 48px; }
   .nav-toggle { display: inline-flex; }
   #nav-principal {
     position: fixed;

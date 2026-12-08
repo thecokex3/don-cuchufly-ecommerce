@@ -20,11 +20,50 @@
   <main id="contenido" class="container section product-sheet">
     <p class="back-link"><a href="productos.html">Volver al catálogo</a></p>
     <div id="product-detail">Cargando la ficha…</div>
+    <section id="resenas-producto" class="product-reviews" aria-labelledby="titulo-resenas" hidden>
+      <div class="product-reviews-heading">
+        <div>
+          <h2 id="titulo-resenas">Reseñas del producto</h2>
+          <p id="review-summary" class="product-review-summary"></p>
+        </div>
+        <button type="button" class="btn btn-ghost" id="write-review" aria-controls="review-login escribir-resena" aria-expanded="false">Escribir reseña</button>
+      </div>
+      <p id="review-login" class="panel" tabindex="-1" hidden><a href="cuenta.html?modo=acceso">Inicia sesión</a> para publicar una reseña sobre este producto.</p>
+      <form id="escribir-resena" class="panel product-review-form" method="post" aria-label="Escribir reseña" tabindex="-1" novalidate hidden>
+        <label for="review-rating">Puntuación</label>
+        <select id="review-rating" name="rating" aria-describedby="review-rating-error" required>
+          <option value="">Elige una puntuación</option>
+          <option value="1">1 estrella</option>
+          <option value="2">2 estrellas</option>
+          <option value="3">3 estrellas</option>
+          <option value="4">4 estrellas</option>
+          <option value="5">5 estrellas</option>
+        </select>
+        <span id="review-rating-error" data-error-for="rating"></span>
+        <label for="review-comment">Comentario</label>
+        <textarea id="review-comment" name="comment" maxlength="500" aria-describedby="review-comment-hint review-comment-error" required></textarea>
+        <small id="review-comment-hint" class="note">Hasta 500 caracteres. Tu nombre se mostrará junto a la reseña.</small>
+        <span id="review-comment-error" data-error-for="comment"></span>
+        <p id="review-error" class="form-error" role="alert" hidden></p>
+        <div class="button-row">
+          <button type="submit" class="btn">Publicar reseña</button>
+          <button type="button" class="btn btn-ghost" id="cancel-review">Cancelar</button>
+        </div>
+      </form>
+      <p id="review-result" role="status"></p>
+      <p id="review-demo" class="note small" hidden>Las reseñas marcadas como «Demostración» son ejemplos ficticios.</p>
+      <div id="review-list"></div>
+    </section>
+    <section id="product-related" class="related-products" aria-labelledby="titulo-relacionados" hidden>
+      <h2 id="titulo-relacionados">También te puede gustar</h2>
+      <div class="product-grid"></div>
+    </section>
   </main>
   <div id="site-footer"></div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="assets/js/data.js"></script>
   <script src="assets/js/app.js"></script>
   <script src="assets/js/cart.js"></script>
+  <script src="assets/js/reviews.js"></script>
 </body>
 </html>

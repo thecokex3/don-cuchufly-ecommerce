@@ -18,6 +18,13 @@
     let step = 1;
     let confirming = false;
 
+    const account = DC.getDemoAccount();
+    if (account) {
+      ["nombre", "apellido", "email"].forEach(function (field) {
+        if (!form.elements[field].value) form.elements[field].value = account[field];
+      });
+    }
+
     DC.regions.forEach(function (region) {
       const option = document.createElement("option");
       option.value = region.name;
